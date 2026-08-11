@@ -55,7 +55,11 @@
 
             var next = form.querySelector('input[name="_next"]');
             if (next) {
-                next.value = window.location.origin + window.location.pathname + '#contact';
+                var base = window.location.origin + window.location.pathname;
+                if (!base.endsWith('/')) {
+                    base += '/';
+                }
+                next.value = base + 'thankyou.html';
             }
         });
     }
