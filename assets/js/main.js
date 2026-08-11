@@ -31,16 +31,21 @@
 
     if (form) {
         form.addEventListener('submit', function (e) {
-            e.preventDefault();
-
             var name = form.querySelector('#name').value.trim();
             var email = form.querySelector('#email').value.trim();
             var business = form.querySelector('#business').value.trim();
             var message = form.querySelector('#message').value.trim();
+            var honey = form.querySelector('input[name="_honey"]').value;
 
             var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
+            if (honey) {
+                e.preventDefault();
+                return;
+            }
+
             if (!name || !email || !business || !message || !emailOk) {
+                e.preventDefault();
                 if (formNote) {
                     formNote.textContent = 'Please fill in all fields with a valid email address.';
                     formNote.style.color = '#dc2626';
@@ -48,19 +53,10 @@
                 return;
             }
 
-            var button = form.querySelector('button[type="submit"]');
-            button.disabled = true;
-            button.textContent = 'Sending...';
-
-            setTimeout(function () {
-                if (formNote) {
-                    formNote.textContent = 'Thank you! Your request has been received. I will reply within 24 hours.';
-                    formNote.style.color = '#059669';
-                }
-                button.disabled = false;
-                button.textContent = 'Request My Free Audit';
-                form.reset();
-            }, 900);
+            var next = form.querySelector('input[name="_next"]');
+            if (next && window.location.origin) {
+                next.value = window.location.origin + '/#contact';
+            }
         });
     }
 })();
